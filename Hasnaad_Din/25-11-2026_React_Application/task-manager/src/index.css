@@ -1,8 +1,140 @@
-/* whole page: grey background, nicer font */
+/* 1. PAGE: grey background, nicer font */
 body {
   margin: 0;
-  background: #f4f5f8;
+  background-color: #f4f5f8;
   font-family: Arial, sans-serif;
-  color: #111827;
-  background-color: lightgrey;
+}
+
+/* centre everything, max 800px wide */
+.page {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 0 16px;
+}
+
+/* 2. HEADER: date + title on the left, counter on the right */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.date {
+  margin: 0;
+  color: grey;
+}
+
+h1 {
+  margin: 4px 0 20px;
+  font-size: 40px;
+}
+
+/* 3. CARD: the white box with rounded corners */
+.card {
+  background-color: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+}
+
+/* text box, drop-down and button side by side */
+.form {
+  display: flex;
+  gap: 10px;
+  padding: 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* text box takes all the spare width */
+.form input {
+  flex: 1;
+}
+
+.form input,
+.form select {
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background-color: white;
+}
+
+/* blue Add task button */
+button {
+  padding: 10px 18px;
+  font-size: 16px;
+  font-weight: bold;
+  color: white;
+  background-color: #2563eb;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* 4. TASK ROWS: no bullets, one row per task */
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* bigger tick box */
+li input {
+  width: 20px;
+  height: 20px;
+}
+
+/* text takes the spare width, pushing badge + bin to the right */
+.task-text {
+  flex: 1;
+}
+
+/* ticked tasks: crossed out and grey */
+.done {
+  text-decoration: line-through;
+  color: grey;
+}
+
+/* 5. PRIORITY PILLS: rounded, one colour per priority */
+.badge {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.High {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.Medium {
+  background-color: #ffedd5;
+  color: #c2410c;
+}
+
+.Low {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+/* red Delete button */
+.delete {
+  background-color: red;
+  padding: 6px 12px;
+  font-size: 14px;
+}
+
+/* 6. FOOTER: tasks left */
+.footer {
+  margin: 0;
+  padding: 16px 20px;
+  color: grey;
 }

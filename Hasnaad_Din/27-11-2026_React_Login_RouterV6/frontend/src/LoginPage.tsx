@@ -20,8 +20,11 @@ function LoginPage() {
       client_id: GOOGLE_CLIENT_ID,
       callback: handleGoogleLogin,
     });
+    // size "medium" = always the plain "Sign in with Google" button (no personal name)
     google.accounts.id.renderButton(googleButtonRef.current, {
       theme: "outline",
+      size: "medium",
+      text: "signin_with",
     });
   }, []);
 
@@ -78,21 +81,49 @@ function LoginPage() {
   }
 
   return (
-    <div className="page">
-      <div className="card login">
-        <h1>Login</h1>
-        <input ref={usernameRef} placeholder="Username or email" />
-        <input ref={passwordRef} type="password" placeholder="Password" />
-        <button onClick={login}>Login</button>
-        <p>or</p>
-        <div ref={googleButtonRef}></div>
-        <p className="message">{message}</p>
-        <p>
-          No account? <Link to="/signup">Sign up</Link>
-        </p>
+    <div className="auth-page">
+      <div className="auth-card">
+        <div className="auth-side">
+          <div className="logo">✓</div>
+
+          <h2>TaskFlow</h2>
+
+          <p>Plan your day, one task at a time.</p>
+
+          <div className="sun"></div>
+        </div>
+
+        <div className="auth-form">
+          <h1>
+            Welcome to <span>TaskFlow</span>
+          </h1>
+
+          <p className="subtitle">Log in to see your tasks</p>
+
+          <label>Username or email</label>
+
+          <input ref={usernameRef} placeholder="e.g. joe or joe@example.com" />
+
+          <label>Password</label>
+
+          <input ref={passwordRef} type="password" />
+
+          <button className="primary" onClick={login}>
+            Log in
+          </button>
+
+          <p className="message">{message}</p>
+
+          <p className="divider">or</p>
+
+          <div className="google" ref={googleButtonRef}></div>
+
+          <p className="switch">
+            No account? <Link to="/signup">Sign up</Link>
+          </p>
+        </div>
       </div>
     </div>
   );
 }
-
 export default LoginPage;

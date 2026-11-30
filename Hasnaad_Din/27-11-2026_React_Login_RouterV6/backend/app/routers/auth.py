@@ -46,7 +46,7 @@ def login_with_google(data: GoogleLogin, db: Session = Depends(get_db)):
 
     user = db.query(User).filter(User.email == info["email"]).first()
     if user is None:  # first time with Google: create the user (no password)
-        user = User(username=info["email"], email=info["email"])
+        user = User(full_name=info.get("name"), username=info["email"], email=info["email"])
         db.add(user)
         db.commit()
         db.refresh(user)

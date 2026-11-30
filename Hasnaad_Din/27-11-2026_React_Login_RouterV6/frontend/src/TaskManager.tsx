@@ -62,7 +62,7 @@ function TaskManager() {
       });
       if (response.ok) {
         const data = await response.json();
-        setUsername(data.username);
+        setUsername(data.full_name || data.username);
       }
     }
     loadUser();
@@ -80,7 +80,9 @@ function TaskManager() {
           <p className="date">{today}</p>
           <h1>My Tasks</h1>
           <p>Welcome, {username}</p>
-          <button onClick={logout}>Log out</button>
+          <button className="logout" onClick={logout}>
+            Log out
+          </button>
         </div>
         <p>
           <b>

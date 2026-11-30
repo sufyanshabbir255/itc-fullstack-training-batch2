@@ -121,7 +121,7 @@ function SignupPage() {
           <p className="subtitle">It only takes a minute</p>
 
           <label>Full name</label>
-          <input ref={fullNameRef} placeholder="e.g. Hasnaad Din" />
+          <input ref={fullNameRef} placeholder="e.g. Joe Bloggs" />
           <p className="field-error">{errors.fullName}</p>
 
           <label>Username</label>

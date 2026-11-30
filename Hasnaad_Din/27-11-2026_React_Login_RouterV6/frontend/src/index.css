@@ -398,3 +398,120 @@ li input {
   padding: 14px 20px;
   color: #64748b;
 }
+/* ===== 5. SUNSET BANNER on the task page (same picture as the login page) ===== */
+.banner {
+  position: relative;
+
+  padding: 28px 28px 70px;
+
+  color: white;
+
+  border-radius: 18px;
+
+  overflow: hidden;
+
+  background: linear-gradient(180deg, #7c3aed 0%, #c084fc 60%, #f9a8d4 100%);
+
+  box-shadow: 0 12px 32px rgba(76, 29, 149, 0.18);
+}
+.banner .sun {
+  position: absolute;
+
+  left: 55%;
+
+  bottom: 20px;
+
+  width: 80px;
+
+  height: 80px;
+
+  border-radius: 50%;
+
+  background-color: rgba(255, 255, 255, 0.35);
+}
+/* back mountains */
+.banner::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+
+  right: 0;
+
+  bottom: 0;
+
+  height: 60px;
+
+  z-index: 1;
+
+  background-color: #6d28d9;
+
+  clip-path: polygon(
+    0 60%,
+    15% 20%,
+    30% 55%,
+    50% 5%,
+    70% 50%,
+    85% 15%,
+    100% 45%,
+    100% 100%,
+    0 100%
+  );
+}
+/* front mountains, darker */
+.banner::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+
+  right: 0;
+
+  bottom: 0;
+
+  height: 35px;
+
+  z-index: 1;
+
+  background-color: #312e81;
+
+  clip-path: polygon(
+    0 50%,
+    20% 85%,
+    40% 30%,
+    60% 75%,
+    80% 25%,
+    100% 60%,
+    100% 100%,
+    0 100%
+  );
+}
+/* keep the words and button in front of the mountains */
+.banner > div,
+.banner > p {
+  position: relative;
+
+  z-index: 2;
+}
+/* white text on the purple picture */
+.banner .date {
+  color: white;
+
+  font-weight: 600;
+}
+/* small screens: no sun, and the add-task box gets its own row */
+@media (max-width: 700px) {
+  .banner .sun {
+    display: none;
+  }
+
+  .form {
+    flex-wrap: wrap;
+  }
+
+  .form input {
+    flex-basis: 100%;
+  }
+}

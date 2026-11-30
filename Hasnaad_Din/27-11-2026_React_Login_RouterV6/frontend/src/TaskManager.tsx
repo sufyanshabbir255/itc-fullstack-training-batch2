@@ -15,10 +15,14 @@ function TaskManager() {
   const [tasks, setTasks] = useState<Task[]>([]); //list of tasks, default is empty
   const [text, setText] = useState<string>("");
   const [priority, setPriority] = useState<string>("Low");
-  const today: string = new Date().toLocaleDateString("en-GB", {
-    month: "long",
-    year: "numeric",
-  });
+  const today: string = new Date()
+    .toLocaleDateString("en-GB", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    })
+    .replace(",", "");
   const completedCount: number = tasks.filter((task) => task.done).length;
   const remaining: number = tasks.length - completedCount;
 
@@ -75,7 +79,8 @@ function TaskManager() {
 
   return (
     <div className="page">
-      <div className="header">
+      <div className="header banner">
+        <div className="sun"></div>
         <div>
           <p className="date">{today}</p>
           <h1>My Tasks</h1>

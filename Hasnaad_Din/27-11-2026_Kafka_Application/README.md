@@ -12,6 +12,8 @@ order_service.py ──> food-orders ──┤
    (producer)         (topic)      └──> notification_service.py
 ```
 
+**Contents:** [What is included](#what-is-included) · [Project files](#project-files) · [How to run the application](#how-to-run-the-application) · [How to run the tests](#how-to-run-the-tests) · [CI pipeline](#ci-pipeline-jenkins)
+
 ---
 
 ## What is included
@@ -56,6 +58,15 @@ order_service.py ──> food-orders ──┤
 
 The tests check the logic only, so **Kafka does not need to be running**.
 
+### Demo dashboard
+
+| File             | What it does                                                                                                                      |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `dashboard.py`   | Starts the 3 consumer services and shows their output on one web page (Python's built-in `http.server`, nothing extra to install) |
+| `dashboard.html` | The web page: a **Place 5 orders** button, a **Stop everything** button and 4 live output boxes                                   |
+
+The dashboard does not change any Kafka code. It runs the same scripts you would run by hand.
+
 ### Setup and CI
 
 | File                 | What it does                                         |
@@ -87,13 +98,28 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
+(The activate line is for Windows. On Mac/Linux use `source .venv/bin/activate`.)
+
 **3. Create the topics** (first time only)
 
 ```
 python create_topics.py
 ```
 
-**4. Start the services**, each in its own terminal (activate the venv in each one):
+**4. Start the services.** Choose **one** of the two options below (not both, or the orders get split between two copies of each service).
+
+**Option A: demo dashboard (one window)**
+
+```
+python dashboard.py
+```
+
+Open http://localhost:8000 and click **Place 5 orders**. All 4 outputs appear side by side.
+Stop with **Ctrl+C** in the terminal, or the **Stop everything** button. After using the button, wait about a minute before starting again.
+
+**Option B: separate terminals**
+
+Start each service in its own terminal (activate the venv in each one):
 
 ```
 python payment_service.py
@@ -107,7 +133,7 @@ python notification_service.py
 python dead_letter_viewer.py
 ```
 
-**5. Place orders** in another terminal:
+Then place orders in another terminal:
 
 ```
 python order_service.py

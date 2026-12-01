@@ -15,6 +15,7 @@ producer = KafkaProducer(
     acks="all",          # wait until all brokers have saved the order
     linger_ms=20,        # BATCH: wait 20 ms to collect orders into one batch
     batch_size=16384,    # BATCH: max batch size in bytes
+    reconnect_backoff_max_ms=1000,  # if a broker is down, quickly try the others
 )
 
 orders = [

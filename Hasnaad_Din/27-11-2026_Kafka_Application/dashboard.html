@@ -1,0 +1,105 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Food Ordering - Kafka Demo</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        margin: 20px;
+      }
+      h1 {
+        margin: 0 0 10px;
+      }
+      button {
+        font-size: 18px;
+        padding: 10px 20px;
+        background: #e8590c;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin-top: 15px;
+      }
+      .box {
+        background: white;
+        border-radius: 6px;
+        padding: 10px;
+        min-width: 0;
+      }
+      .box h2 {
+        font-size: 16px;
+        margin: 0 0 8px;
+      }
+      pre {
+        background: #1e1e1e;
+        color: #d4d4d4;
+        height: 260px;
+        overflow-y: auto;
+        padding: 8px;
+        margin: 0;
+        font-size: 13px;
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Food Ordering with Kafka</h1>
+    <button onclick="placeOrders()">Place 5 orders</button>
+    <button onclick="stopAll()" style="background: #555">
+      Stop everything
+    </button>
+    <a href="http://localhost:8085" target="_blank">Open Kafka UI</a>
+
+    <div class="grid">
+      <div class="box">
+        <h2>Order service (producer)</h2>
+        <pre id="order_service.py"></pre>
+      </div>
+      <div class="box">
+        <h2>Payment service (consumer 1)</h2>
+        <pre id="payment_service.py"></pre>
+      </div>
+      <div class="box">
+        <h2>Notification service (consumer 2)</h2>
+        <pre id="notification_service.py"></pre>
+      </div>
+      <div class="box">
+        <h2>Dead letter queue</h2>
+        <pre id="dead_letter_viewer.py"></pre>
+      </div>
+    </div>
+
+    <script>
+      async function placeOrders() {
+        await fetch("/place-orders", { method: "POST" });
+      }
+
+      async function stopAll() {
+        await fetch("/stop", { method: "POST" });
+        document.body.innerHTML =
+          "<h1>Stopped. Run python dashboard.py to start again.</h1>";
+      }
+
+      async function refresh() {
+        const response = await fetch("/logs");
+        const logs = await response.json();
+        for (const script in logs) {
+          const box = document.getElementById(script);
+          if (box) {
+            box.textContent = logs[script].join("\n");
+            box.scrollTop = box.scrollHeight;
+          }
+        }
+      }
+
+      setInterval(refresh, 1000); // ask the server for new output every second
+    </script>
+  </body>
+</html>

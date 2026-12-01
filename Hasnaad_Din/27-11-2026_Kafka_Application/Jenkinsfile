@@ -1,0 +1,29 @@
+pipeline {
+    agent any
+
+    environment {
+        APP_DIR = 'Hasnaad_Din/27-11-2026_Kafka_Application'
+    }
+
+    stages {
+        stage('Build') {
+            steps {
+                dir(APP_DIR) {
+                    sh 'docker build -t kafka-app:ci .'
+                }
+            }
+        }
+
+        stage('Unit Tests') {
+            steps {
+                sh 'docker run --rm kafka-app:ci pytest -v'
+            }
+        }
+
+        stage('Vulnerability Check') {
+            steps {
+                sh 'docker run --rm kafka-app:ci sh -c "pip install --quiet pip-audit && pip-audit -r requirements.txt"'
+            }
+        }
+    }
+}

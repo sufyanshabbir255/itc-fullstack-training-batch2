@@ -1,0 +1,12 @@
+{
+  "type": "object",
+  "properties": {
+    "order_id": { "type": "integer" },
+    "customer": { "type": "string" },
+    "restaurant": { "type": "string" },
+    "items": { "type": "array" },
+    "total": { "type": "number" }
+  },
+  "required": ["order_id", "customer", "restaurant", "items", "total"],
+  "additionalProperties": false
+}

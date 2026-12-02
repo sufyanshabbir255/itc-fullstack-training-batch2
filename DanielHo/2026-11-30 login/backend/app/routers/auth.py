@@ -38,8 +38,8 @@ def signup(
 
     if existing:
         raise HTTPException(
-            400,
-            "User exists",
+            status_code=400,
+            detail="User exists",
         )
 
     new_user = User(
@@ -52,11 +52,12 @@ def signup(
 
     db.add(new_user)
     db.commit()
+    db.refresh(new_user)
 
     return {
-        "message": "User created"
+        "message": "User created",
+        "id": new_user.id,
     }
-
 
 @router.post("/login")
 def login(
@@ -71,8 +72,8 @@ def login(
 
     if not db_user:
         raise HTTPException(
-            401,
-            "Invalid credentials",
+            status_code=401,
+            detail="Invalid credentials",
         )
 
     if not verify_password(
@@ -80,16 +81,15 @@ def login(
         db_user.hashed_password,
     ):
         raise HTTPException(
-            401,
-            "Invalid credentials",
+            status_code=401,
+            detail="Invalid credentials",
         )
 
     token = create_access_token(
-        {
-            "sub": str(db_user.id)
-        }
+        {"sub": str(db_user.id)}
     )
 
     return {
-        "access_token": token
+        "access_token": token,
+        "token_type": "bearer",
     }

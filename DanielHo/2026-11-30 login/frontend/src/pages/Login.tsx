@@ -1,76 +1,95 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+
 import { loginUser } from "../services/authApi";
 import { useAuth } from "../context/AuthContext";
 
-
 export default function Login() {
-  const navigate =
-    useNavigate();
+  const navigate = useNavigate();
 
   const { login } = useAuth();
 
-  const [email, setEmail] =
-    useState("");
-
-  const [password, setPassword] =
-    useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
   async function handleSubmit(
-    e: React.FormEvent
+    e: React.FormEvent<HTMLFormElement>
   ) {
     e.preventDefault();
 
     try {
-      const data =
-        await loginUser(
-          email,
-          password
-        );
+      const data = await loginUser(
+        email,
+        password
+      );
+
+      console.log(
+        "Login response:",
+        data
+      );
+
+      console.log(
+        "Access token:",
+        data.access_token
+      );
 
       login(data.access_token);
 
       navigate("/dashboard");
-    } catch {
-      alert(
-        "Invalid credentials"
+    } catch (error) {
+      console.error(
+        "Login error:",
+        error
       );
+
+      if (error instanceof Error) {
+        alert(error.message);
+      } else {
+        alert("Login failed");
+      }
     }
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h1>Login</h1>
+    <div>
+      <form onSubmit={handleSubmit}>
+        <h1>Login</h1>
 
-      <input
-        value={email}
-        onChange={(e) =>
-          setEmail(e.target.value)
-        }
-        placeholder="Email"
-      />
+        <input
+          type="email"
+          value={email}
+          onChange={(e) =>
+            setEmail(e.target.value)
+          }
+          placeholder="Email"
+          required
+        />
 
-      <input
-        type="password"
-        value={password}
-        onChange={(e) =>
-          setPassword(
-            e.target.value
-          )
-        }
-        placeholder="Password"
-      />
+        <br />
 
-      <button type="submit">
-        Login
-      </button>
+        <input
+          type="password"
+          value={password}
+          onChange={(e) =>
+            setPassword(e.target.value)
+          }
+          placeholder="Password"
+          required
+        />
 
-      <p>
-      Don't have an account?
-        <Link to="/signup">
-          Sign Up
-        </Link>
-      </p>
-    </form>
+        <br />
+
+        <button type="submit">
+          Login
+        </button>
+
+        <p>
+          Don't have an account?{" "}
+          <Link to="/signup">
+            Sign Up
+          </Link>
+        </p>
+      </form>
+    </div>
   );
 }
